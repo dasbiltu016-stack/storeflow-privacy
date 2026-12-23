@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account &amp; Data — Parent Guard</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-soft: #ccfbf1;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0b1628 0%, #134e4a 100%);
+      color: #ffffff;
+      padding: 48px 20px 42px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(45, 212, 191, 0.2);
+      color: #99f6e4;
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      margin: 0 0 10px;
+      font-size: clamp(25px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+
+    main {
+      max-width: 780px;
+      margin: -24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: clamp(22px, 4vw, 38px);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    h2 {
+      margin: 28px 0 12px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    h2:first-of-type {
+      margin-top: 2px;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    ol, ul {
+      margin: 0 0 16px;
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .warning-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin: 16px 0;
+      color: #7f1d1d;
+    }
+
+    .warning-box p {
+      color: #7f1d1d;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .form-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    input[type="email"], textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      margin-bottom: 14px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input[type="email"]:focus, textarea:focus {
+      outline: 2px solid #99f6e4;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--danger);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #991b1b;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 10px;
+      margin-bottom: 0;
+    }
+
+    .contact-line {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      margin-top: 26px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">Parent Guard • Account Deletion</div>
+    <h1>Request Account &amp; Data Deletion</h1>
+    <p>Developer: biltu-development</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Option 1: Delete Directly Inside the App (Instant)</h2>
+      <p>If you still have <strong>Parent Guard</strong> installed on your device, you can permanently delete your account immediately:</p>
+      <ol>
+        <li>Open the <strong>Parent Guard</strong> app and sign in with your Google account.</li>
+        <li>On the <strong>Role Selection</strong> screen, tap <strong>"Delete Account &amp; Cloud Data"</strong> at the bottom — <em>or</em> inside the <strong>Parent Dashboard</strong>, tap the <strong>⋮ Menu → Delete Account</strong>.</li>
+        <li>Tap <strong>"Delete Permanently"</strong> to confirm. (You may be asked to re-authenticate with Google for security.)</li>
+      </ol>
+
+      <h2>Option 2: Request Deletion Without the App</h2>
+      <p>If you uninstalled <strong>Parent Guard</strong> or cannot access your device, submit a deletion request using your registered Google account email below:</p>
+
+      <div class="form-box">
+        <form id="deleteForm">
+          <label for="userEmail">Registered Google Email Address</label>
+          <input
+            type="email"
+            id="userEmail"
+            name="userEmail"
+            placeholder="you@gmail.com"
+            required
+          />
+
+          <label for="reason">Additional Notes (Optional)</label>
+          <textarea
+            id="reason"
+            name="reason"
+            rows="3"
+            placeholder="Optional: Tell us if you want all paired child device data deleted."
+          ></textarea>
+
+          <button type="submit" class="btn">Request Account Deletion</button>
+          <p class="note">
+            Clicking the button opens your email app with a pre-filled deletion request addressed to
+            <a href="mailto:dasbiltu016@https://gmail.com">dasbiltu016@gmail.com</a>.
+          </p>
+        </form>
+      </div>
+
+      <div class="contact-line">
+        <strong>Direct Email:</strong>
+        <a href="mailto:dasbiltu016@https://gmail.com">dasbiltu016@gmail.com</a>
+        &nbsp;•&nbsp; Subject: <em>Delete Parent Guard Account</em>
+      </div>
+
+      <h2>What Data Is Deleted &amp; Retention Policy</h2>
+      <ul>
+        <li><strong>Permanently Deleted:</strong> Your Firebase Authentication account, Cloud Firestore user document (<code>users/{userId}</code>), all paired child device records (<code>users/{userId}/children/*</code>), location coordinates, installed and blocked app lists, screen time limits/usage, Parent PIN hash, and locally cached app data.</li>
+        <li><strong>Processing Time:</strong> In-app deletion is immediate. Email deletion requests are verified and permanently completed within <strong>7 business days</strong>.</li>
+        <li><strong>Data That May Be Retained:</strong> Minimal transaction/purchase records that Google Play Billing is legally required to retain for billing, tax, or fraud-prevention purposes.</li>
+      </ul>
+
+      <div class="warning-box">
+        <p>
+          <strong>Important Subscription Notice:</strong> Deleting your Parent Guard account does <strong>not</strong> automatically cancel an active Google Play subscription. To stop future renewals, cancel your subscription in <strong>Google Play Store → Payments &amp; subscriptions → Subscriptions</strong>.
+        </p>
+      </div>
+    </div>
+
+    <footer>
+      &copy; 2026 Parent Guard • biltu-development. All rights reserved.
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("deleteForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = document.getElementById("userEmail").value.trim();
+      var reason = document.getElementById("reason").value.trim();
+      var subject = encodeURIComponent("Delete Parent Guard Account");
+      var bodyLines = [
+        "Hello Parent Guard Support,",
+        "",
+        "Please permanently delete my Parent Guard account and all associated cloud data.",
+        "",
+        "Registered Google Email: " + email,
+        "App Name: Parent Guard"
+      ];
+      if (reason) {
+        bodyLines.push("Notes: " + reason);
+      }
+      bodyLines.push("", "Thank you.");
+      window.location.href = "mailto:dasbiltu016@https://gmail.com" + subject + "&body=" + encodeURIComponent(bodyLines.join("\n"));
+    });
+  </script>
+</body>
+</html>
