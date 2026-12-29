@@ -6,245 +6,250 @@
   <title>Privacy Policy — Parent Guard</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #0f766e;
-      --primary-soft: #ccfbf1;
-      --border: #e2e8f0;
-      --warning-bg: #fffbeb;
-      --warning-border: #fde68a;
+      --bg: #0b1628;
+      --card: #11223b;
+      --surface: #172d4d;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --border: #1e3a5f;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.68;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+      padding: 28px 16px 60px;
     }
-
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
     header {
-      background: linear-gradient(135deg, #0b1628 0%, #134e4a 100%);
-      color: #ffffff;
-      padding: 48px 20px 42px;
-      text-align: center;
+      background: linear-gradient(135deg, #0f1e36 0%, #134e4a 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
     }
-
     .badge {
       display: inline-block;
-      background: rgba(45, 212, 191, 0.2);
-      color: #99f6e4;
-      border: 1px solid rgba(45, 212, 191, 0.35);
-      border-radius: 999px;
-      padding: 4px 14px;
+      background: rgba(45, 212, 191, 0.16);
+      color: #5eead4;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 14px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
-
-    header h1 {
-      margin: 0 0 10px;
-      font-size: clamp(26px, 4vw, 38px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    header p {
-      margin: 0;
-      color: #cbd5e1;
-      font-size: 15px;
-    }
-
-    main {
-      max-width: 860px;
-      margin: -24px auto 48px;
-      padding: 0 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: clamp(22px, 4vw, 40px);
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
-    }
-
-    h2 {
-      margin: 30px 0 12px;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text);
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--primary-soft);
-    }
-
-    h2:first-of-type {
-      margin-top: 4px;
-    }
-
-    h3 {
-      margin: 18px 0 6px;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    p {
-      margin: 0 0 12px;
-      color: var(--muted);
-    }
-
-    ul {
-      margin: 0 0 16px;
-      padding-left: 22px;
-      color: var(--muted);
-    }
-
-    li {
+    h1 {
+      font-size: 28px;
+      color: #ffffff;
       margin-bottom: 8px;
     }
-
-    strong {
+    .meta {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-size: 19px;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    p {
+      margin-bottom: 10px;
       color: var(--text);
     }
-
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9em;
-      background: #f1f5f9;
-      color: #0f172a;
-      padding: 2px 6px;
-      border-radius: 6px;
+    p:last-child { margin-bottom: 0; }
+    ul {
+      margin: 8px 0 10px 20px;
+      color: var(--text);
     }
-
-    .highlight-box {
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin: 16px 0;
+    li { margin-bottom: 6px; }
+    .highlight {
+      background: var(--surface);
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #cbd5e1;
     }
-
-    .highlight-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    .contact-box {
-      background: #f0fdfa;
-      border: 1px solid #99f6e4;
-      border-radius: 14px;
-      padding: 18px 20px;
-      margin-top: 16px;
-    }
-
     a {
-      color: var(--primary);
-      font-weight: 600;
+      color: var(--accent);
       text-decoration: none;
     }
-
-    a:hover {
-      text-decoration: underline;
+    a:hover { text-decoration: underline; }
+    code {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 13px;
     }
-
     footer {
       text-align: center;
-      color: #64748b;
       font-size: 13px;
+      color: var(--muted);
       margin-top: 28px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="badge">Parent Guard • Family Safety</div>
-    <h1>Privacy Policy</h1>
-    <p>Effective Date: December 17, 2026</p>
-  </header>
+  <div class="container">
+    <header>
+      <div class="badge">Privacy Policy</div>
+      <h1>Parent Guard</h1>
+      <p class="meta">
+        Effective Date: December 28, 2026 &bull;
+        Contact: <a href="mailto:dasbiltu016@gmail.com">dasbiltu016@gmail.com</a>
+      </p>
+    </header>
 
-  <main>
-    <div class="card">
-      <h2>1. Introduction</h2>
+    <section>
+      <h2>1. Overview</h2>
       <p>
-        This Privacy Policy explains how <strong>Parent Guard</strong> ("we", "our", or "the App") collects, uses, stores, and protects information when parents or legal guardians use the App to manage screen time, app access, and device safety across paired family Android devices.
+        Parent Guard is a family safety and parental control Android application designed to help
+        parents and legal guardians manage screen time limits, block restricted apps, lock paired
+        child devices remotely, protect against unauthorized app removal, and view device location
+        on OpenStreetMap.
       </p>
       <p>
-        Parent Guard is designed strictly for legitimate parental control and family safety with explicit knowledge and consent of the parent or legal guardian. We never sell personal data, and we do not display third-party behavioral advertising.
+        This Privacy Policy explains what information Parent Guard collects, how it is used and
+        protected, and how you can delete your account and associated data at any time.
       </p>
+    </section>
 
+    <section>
       <h2>2. Information We Collect</h2>
-      <h3>A. Account &amp; Authentication Information</h3>
+      <ul>
+        <li>
+          <strong>Account &amp; Authentication Information:</strong> When you create an account or
+          sign in using Email &amp; Password, Firebase Authentication processes your email address,
+          encrypted password credential, and a unique Firebase User ID (UID) to authenticate and
+          link Parent and Child modes securely. We do not collect phone numbers or use social login.
+        </li>
+        <li>
+          <strong>Location Data (Child Mode):</strong> With explicit user consent and Android
+          location permission (<code>ACCESS_FINE_LOCATION</code> and
+          <code>ACCESS_COARSE_LOCATION</code>), a paired Child device collects GPS coordinates
+          (latitude, longitude, and location provider) so the signed-in parent can view the child
+          device on OpenStreetMap inside Parent Mode.
+        </li>
+        <li>
+          <strong>Address Lookup (Reverse Geocoding):</strong> Coordinates are converted into a
+          human-readable street, area, or city address using Android’s built-in Geocoder and, as a
+          fallback when unavailable, OpenStreetMap’s Nominatim API. Only coordinate pairs are sent
+          for lookup.
+        </li>
+        <li>
+          <strong>Device Safety &amp; App Usage Telemetry:</strong> On a paired Child device, Parent
+          Guard collects the device model/name, battery percentage, daily foreground screen time
+          (via <code>PACKAGE_USAGE_STATS</code> / <code>UsageStatsManager</code>), the list of
+          installed launchable apps (for the parent’s App Blocker controls), the 6-digit pairing
+          code, blocked app package list, daily screen time limits, and a hashed 4-digit Parent PIN.
+        </li>
+        <li>
+          <strong>Subscription &amp; Billing Information:</strong> Paid subscriptions and the
+          7-day free trial (<code>monthly_premium_plan</code>) are processed securely through
+          Google Play Billing. We do not collect or store credit card, bank, or UPI details. We
+          only store the subscription status (active/inactive), product ID, Google Play purchase
+          token, and estimated expiry timestamp in Cloud Firestore to sync access across your
+          devices.
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Accessibility Service API Disclosure</h2>
       <p>
-        When you sign in with Google using Android Credential Manager and Firebase Authentication, we collect:
+        Parent Guard uses Android’s <code>AccessibilityService</code> API <strong>only while a
+        device is paired in Child Mode</strong> and only after the user reviews and accepts the
+        in-app Prominent Disclosure dialog.
       </p>
       <ul>
-        <li>Your Firebase User ID (UID)</li>
-        <li>Your Google account email address and basic profile display name (used solely to authenticate your family account and isolate your devices in Cloud Firestore).</li>
+        <li>
+          <strong>What is accessed:</strong> Only the foreground app package name from window state
+          change events.
+        </li>
+        <li>
+          <strong>Why it is used:</strong> To detect parent-blocked apps, enforce daily screen time
+          limits, show the Parent Guard lock screen during a remote lock, and lock the Android
+          Settings app (<code>com.android.settings</code>) behind the 4-digit Parent PIN to help
+          prevent unauthorized disabling of Device Admin or force-stopping Parent Guard.
+        </li>
+        <li>
+          <strong>What is NOT collected:</strong> Parent Guard does <strong>not</strong> read
+          screen text, messages, emails, passwords, typed keystrokes, audio, photos, or personal
+          files.
+        </li>
       </ul>
-
-      <h3>B. Paired Child Device &amp; Parental Control Data</h3>
-      <p>
-        When a child device is linked using your 6-digit pairing code, the App syncs the following data to your private Firebase Cloud Firestore record (<code>users/{userId}/children/{childId}</code>):
-      </p>
-      <ul>
-        <li><strong>Device Details:</strong> Device model/name, battery percentage, pairing status, and timestamps.</li>
-        <li><strong>Location Data:</strong> GPS and network-based latitude/longitude coordinates and provider type while Child Mode is active and paired, so Premium parents can view the child's location on OpenStreetMap.</li>
-        <li><strong>Installed &amp; Blocked Apps:</strong> Launchable app display names and package IDs on the child device, plus the list of apps blocked by the parent.</li>
-        <li><strong>Screen Time Telemetry:</strong> Daily screen usage duration (in minutes), daily screen time limits, and remote device lock status.</li>
-        <li><strong>Parent PIN:</strong> A cryptographic hash (SHA-256) of the 4-digit Parent PIN used to protect Child Mode settings and prevent unauthorized deactivation. We do not store your raw PIN in plaintext in the cloud.</li>
-      </ul>
-
-      <h3>C. Subscription &amp; Billing Data</h3>
-      <p>
-        If you subscribe to <strong>ParentGuard Premium</strong> (<code>monthly_premium_plan</code>), payments are processed securely by <strong>Google Play Billing</strong>. We do not collect or store your credit card, bank, or payment instrument details. We store only your Google Play purchase token, product ID, active status (<code>isPremium</code>), and estimated renewal timestamp in Cloud Firestore to unlock and restore Premium features across your devices.
-      </p>
-
-      <h2>3. Sensitive Android Permissions &amp; How We Use Them</h2>
-      <p>
-        To function as a parental control application in Child Mode, Parent Guard requests specific high-privilege Android permissions only when enabled by the parent:
-      </p>
-      <ul>
-        <li><strong>Location (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Collects device location in Child Mode so authorized parents (with an active Premium subscription) can locate the paired child device on the map.</li>
-        <li><strong>Usage Access (<code>PACKAGE_USAGE_STATS</code>):</strong> Reads daily foreground app usage totals and launchable installed applications to enforce daily screen time limits and populate the App Blocker list.</li>
-        <li><strong>Device Administrator (<code>BIND_DEVICE_ADMIN</code>):</strong> Allows a Premium parent to remotely lock the child device or lock the screen when the daily screen time limit is reached, and prevents the child from disabling protection without the Parent PIN.</li>
-      </ul>
-
-      <div class="highlight-box">
-        <p><strong>AccessibilityService API Disclosure (<code>BIND_ACCESSIBILITY_SERVICE</code>):</strong></p>
-        <p>
-          Parent Guard uses Android's <code>AccessibilityService</code> API solely in Child Mode to detect which app package enters the foreground so it can block parent-restricted apps or display the screen-time limit overlay. Parent Guard <strong>never</strong> reads on-screen messages, passwords, keystrokes, banking details, or personal content, does not record audio/calls, and does not change user device settings without permission.
-        </p>
+      <div class="highlight">
+        Accessibility events are checked strictly on-device in real time and are never stored,
+        transmitted to any server, sold, or shared with third parties.
       </div>
+    </section>
 
-      <h2>4. Third-Party Services</h2>
-      <p>Parent Guard relies only on trusted infrastructure providers to deliver core app functionality:</p>
+    <section>
+      <h2>4. Device Administrator (Uninstall Protection)</h2>
+      <p>
+        Parent Guard uses Android’s optional Device Administrator API
+        (<code>DeviceAdminReceiver</code>) in Child Mode to enable remote screen locking and
+        prevent unauthorized uninstallation of Parent Guard. It can be deactivated by a parent
+        inside the app through the <strong>Unpair Child Device</strong> flow using the valid
+        4-digit Parent PIN.
+      </p>
+    </section>
+
+    <section>
+      <h2>5. How We Use &amp; Share Data</h2>
+      <p>We use collected data solely to provide Parent Guard’s core parental control features:</p>
       <ul>
-        <li><strong>Google Firebase (Authentication &amp; Cloud Firestore):</strong> Authenticates parent accounts and syncs encrypted parental rules and telemetry between Parent Mode and Child Mode.</li>
-        <li><strong>Google Play Billing:</strong> Handles subscription checkout, renewal, and purchase restoration.</li>
-        <li><strong>OpenStreetMap (osmdroid):</strong> Loads map tiles to display child device coordinates on the Parent Dashboard map.</li>
+        <li>Syncing rules, app blocker selections, battery status, usage minutes, and location between the parent’s and child’s devices under your private Firebase account.</li>
+        <li>Converting raw coordinates into readable addresses and displaying OpenStreetMap tiles.</li>
+        <li>Managing your 7-day free trial and Google Play subscription entitlement.</li>
       </ul>
-
-      <h2>5. Data Security &amp; Access Control</h2>
       <p>
-        All communication between the App and Firebase services uses HTTPS/TLS encryption in transit. Cloud Firestore security rules enforce strict owner-only isolation (<code>request.auth.uid == userId</code>), meaning only your signed-in Google account can read or modify your family's device records and subscription state.
-      </p>
-
-      <h2>6. Children's Privacy &amp; Parental Consent</h2>
-      <p>
-        Parent Guard is intended to be installed, configured, and controlled by a parent or legal guardian. Children under 13 (or the applicable age of digital consent in your region) must not create parent accounts independently. By pairing a child device, the parent or legal guardian consents to the collection of the device telemetry described above solely for family safety and screen-time management.
-      </p>
-
-      <h2>7. Data Retention &amp; Account Deletion</h2>
-      <p>
-        We retain your family's paired device record and subscription metadata only as long as your account remains active. You can delete your account and associated data at any time using either method below:
+        <strong>We do not show third-party ads, we do not sell personal data, and we do not share
+        your data with advertisers or data brokers.</strong> Data is processed only by essential
+        infrastructure providers:
       </p>
       <ul>
+        <li><strong>Google Firebase (Authentication &amp; Cloud Firestore):</strong> Account login and private cloud data storage.</li>
+        <li><strong>Google Play Billing:</strong> Subscription billing, free trials, and renewals.</li>
+        <li><strong>OpenStreetMap / Nominatim:</strong> Map tiles and coordinate-to-address fallback lookup.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Data Security &amp; Retention</h2>
+      <p>
+        All data transmitted between the app, Firebase, and OpenStreetMap is encrypted in transit
+        using HTTPS/TLS. Cloud Firestore access is protected by strict owner-scoped security rules
+        so only the authenticated account UID can read or write its own family data under
+        <code>users/{userId}</code>.
+      </p>
+      <p>
+        We retain your family account data only for as long as your account remains active or until
+        you request deletion.
+      </p>
+    </section>
+
+    <section id="delete-account">
+      <h2>7. Account &amp; Data Deletion</h2>
+      <p>You can permanently delete your Parent Guard account and all associated cloud data at any time:</p>
+      <ul>
+        <li>
+          <strong>In-App Deletion (Instant):</strong> Open Parent Guard &rarr; go to
+          <strong>Role Launch</strong> or the <strong>Parent Dashboard (&vellip; menu)</strong>
+          &rarr; tap <strong>Delete Account</strong> &rarr; confirm with your password if prompted.
+          This permanently removes your Firebase Authentication account, paired child rules,
